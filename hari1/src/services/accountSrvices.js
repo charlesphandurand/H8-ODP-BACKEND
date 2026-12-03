@@ -33,7 +33,29 @@ const dataAccountById = (id) => {
 }
 
 
+
+const handlePostDataAccount = (data) => {
+
+    const dataAccount = accountRepositories.getDataAccounts()
+    const idNew = dataAccount[dataAccount.length -1].id + 1
+
+
+    let tampAccountNumber = ""
+    
+    for (let index = 0; index < 6; index++) {
+        const digitRandom = Math.floor( Math.random() * 9);
+
+        tampAccountNumber = tampAccountNumber + digitRandom
+    }
+
+    data.id = idNew
+    data.accountNumber = tampAccountNumber
+
+    return accountRepositories.createDataAccount(data)
+}
+
 module.exports = {
     getDataAccounts,
-    dataAccountById
+    dataAccountById,
+    handlePostDataAccount
 }

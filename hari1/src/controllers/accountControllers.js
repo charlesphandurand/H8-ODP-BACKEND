@@ -1,39 +1,46 @@
-
-
-
-
-// class AccountControllers {
-//     static getAllDataAccounts() {
-
-//     }
-// }
-
 const accountServices = require("../services/accountSrvices")
 
 const getAllDataAccounts = (req, res) => {
-    // accountServices.getDataAccounts()
-
     const dataFromServices = accountServices.getDataAccounts()
-    const queryString = req.query
-    console.log(queryString)
 
-    res.status(200).json(dataFromServices)
+    console.log(dataFromServices)
+
+    // res.status(200).json(dataFromServices)
+    res.render("accountPage", { dataAccount: dataFromServices })
 }
 
 
 const getDataById = (req, res) => {
     const paramsId = Number(req.params.id)
-    // console.log(paramsId)
-
 
     const dataById = accountServices.dataAccountById(paramsId)
-    // res.send("getDataById")
 
     res.status(200).json(dataById)
+}
+
+const handlePostDataAccount = (req, res) => {
+    const inputData = req.body
+
+    const maniupulateData = {
+        name: inputData.name,
+        status: inputData.status,
+        balance: inputData.balance
+    }
+
+    const resultData = accountServices.handlePostDataAccount(maniupulateData)
+
+    if (!resultData) {
+        const error = new Error("Something Wrong")
+        error.statusCode = 500
+        throw error
+    }
+
+    res.status(201).json(resultData)
 }
 
 
 module.exports = {
     getAllDataAccounts,
-    getDataById
+    getDataById,
+    handlePostDataAccount
 }

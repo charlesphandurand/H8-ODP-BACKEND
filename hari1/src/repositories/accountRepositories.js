@@ -1,25 +1,32 @@
-const dataBasAccounts = require("../../dataDummy")
+const fs = require("node:fs")
+const path = require("node:path")
+const dataBasAccounts = require("../../dataDummy.json")
 
-
+const dataFilePath = path.join(__dirname, "../../dataDummy.json")
 
 const getDataAccounts = () => {
-    // console.log(dataBasAccounts);
     return dataBasAccounts
-    
 }
 
 
 const dataById = (id) => {
-    // console.log(id, "ini dari repo");
-
     const dataByIdAccount = dataBasAccounts.find(account => account.id === id)
-    // console.log(dataByIdAccount);
     return dataByIdAccount
-    
+}
+
+
+const createDataAccount = (data) => {
+    fs.writeFileSync(
+        dataFilePath,
+        JSON.stringify([...dataBasAccounts, data], null, 2)
+    )
+    dataBasAccounts.push(data)
+    return data
 }
 
 
 module.exports = {
     getDataAccounts,
-    dataById
+    dataById,
+    createDataAccount
 }
