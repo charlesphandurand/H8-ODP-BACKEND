@@ -54,5 +54,40 @@
     "name": "Nina Saputri",
     "balance": 350000,
     "status": "BLOCKED"
+  },
+  {
+    "name": "Siti Aminah",
+    "status": "ACTIVE",
+    "balance": 2500000,
+    "id": 9,
+    "accountNumber": "413040"
+  },
+  {
+    "name": "Siti Aminah",
+    "status": "ACTIVE",
+    "balance": 2500000,
+    "id": 10,
+    "accountNumber": "120028"
+  },
+  {
+    "name": "Siti Aminah",
+    "status": "ACTIVE",
+    "balance": 2500000,
+    "id": 11,
+    "accountNumber": "563346"
+  },
+  {
+    "name": "Siti Aminah",
+    "status": "ACTIVE",
+    "balance": 2500000,
+    "id": 12,
+    "accountNumber": "830555"
+  },
+  {
+    "name": "Siti Aminah",
+    "status": "ACTIVE",
+    "balance": 2500000,
+    "id": 13,
+    "accountNumber": "357612"
   }
 ]
