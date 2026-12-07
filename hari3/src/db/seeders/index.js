@@ -20,6 +20,27 @@ const queryInsertCustomers = `
 const queryTruncateCustomers = `
     TRUNCATE TABLE customers
 `
+const queryTruncateAccounts = `
+    TRUNCATE TABLE accounts
+`
+
+const queryInsertAccounts = `
+    INSERT INTO accounts (
+        id,
+        no_account,
+        balance,
+        status,
+        customer_id
+    ) VALUES (
+        :id,
+        :no_account,
+        :balance,
+        :status,
+        :customer_id
+    )
+`
+
+
 
 const dataCustomers = [
     {
@@ -45,6 +66,31 @@ const dataCustomers = [
     },
 ]
 
+const dataAccounts = [
+    {
+        id: 1,
+        no_account: "wertyu",
+        balance: 600000,
+        status: "ACTIVE",
+        customer_id: 1
+    },
+    {
+        id: 2,
+        no_account: "asdfgh",
+        balance: 600000,
+        status: "ACTIVE",
+        customer_id: 2
+    },
+    {
+        id: 3,
+        no_account: "zxcvbnm",
+        balance: 600000,
+        status: "INACTIVE",
+        customer_id: 3
+    },
+
+]
+
 
 async function up() {
     const connPool = await connectPool()
@@ -54,6 +100,8 @@ async function up() {
     try {
 
         await conn.executeMany(queryInsertCustomers, dataCustomers, { autoCommit: true })
+
+        await conn.executeMany(queryInsertAccounts, dataAccounts, { autoCommit: true })
         
     } catch (error) {
         console.log(error)
@@ -73,6 +121,7 @@ async function down() {
         
        
         await conn.execute(queryTruncateCustomers)
+        await conn.execute(queryTruncateAccounts)
 
         await conn.commit()
         
