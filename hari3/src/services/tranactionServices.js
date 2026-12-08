@@ -75,6 +75,13 @@ async function transferTransaction({idReciver, idSender, nominal}) {
         })
 
         await conn.commit()
+
+        const responseResult = {
+            status: 201,
+            data: "Successed Transfer"
+        }
+
+        return responseResult
         
     } catch (error) {
         await conn.rollback()
