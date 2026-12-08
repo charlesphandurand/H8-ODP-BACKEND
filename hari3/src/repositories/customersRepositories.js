@@ -16,11 +16,33 @@ async function  findAll() {
     }finally {
         await conn.close()
     }
-
-
 }
 
 
+async function findById(id) {
+    const connPool = await connectPool()
+    const conn = await connPool.getConnection()
+
+    try {
+        const result = await conn.execute(
+            `
+            SELECT *
+            FROM customers
+            WHERE id = :id
+            `,
+            { id }
+        );
+
+        return result
+
+    } catch (error) {
+        console.log(error)
+    }finally {
+        await conn.close()
+    }
+}
+
 module.exports = {
-    findAll
+    findAll,
+    findById
 }

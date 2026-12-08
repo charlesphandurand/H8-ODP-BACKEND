@@ -1,5 +1,5 @@
 
-const { findAll } = require("../repositories/customersRepositories")
+const { findAll, findById } = require("../repositories/customersRepositories")
 
 async function getAllData() {
     try {
@@ -11,6 +11,17 @@ async function getAllData() {
     }
 }
 
+async function findId(id) {
+    try {
+        const dataResult = await findById(id)
+
+        return dataResult
+    } catch (error) {
+        console.log(error)
+    }
+}
+
 module.exports = {
-    getAllData
+    getAllData,
+    findId
 }

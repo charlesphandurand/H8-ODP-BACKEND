@@ -7,8 +7,6 @@ const routes = require("./routes/")
 
 
 const fileSwagger  = fs.readFileSync('./src/docs/openapi.yaml', 'utf8')
-
-// console.log(fileSwagger, "===> INI HASILNYA")
 const swaggerDoc = YAML.parse(fileSwagger)
 
 
